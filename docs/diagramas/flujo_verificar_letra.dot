@@ -1,0 +1,20 @@
+digraph G {
+  rankdir=TB; dpi=140; fontname="Helvetica";
+  node [fontname="Helvetica", fontsize=11, style=filled, fillcolor="#FFFFFF"];
+  edge [fontname="Helvetica", fontsize=10];
+  inicio [label="Letra ingresada por el jugador", shape=oval, fillcolor="#C8E6C9"];
+  rep [label="¿La letra ya fue usada?", shape=diamond, fillcolor="#FFF9C4"];
+  r1 [label="Mostrar: letra repetida\n(no cuenta como error)", shape=parallelogram, fillcolor="#FFE0B2"];
+  add [label="Guardar la letra\nen letras usadas", shape=box];
+  esta [label="¿La letra está\nen la palabra?", shape=diamond, fillcolor="#FFF9C4"];
+  r2 [label="Actualizar progreso de palabra\nMostrar: acierto", shape=box, fillcolor="#C8E6C9"];
+  rest [label="Restar intento\nColocar una parte más al muñeco", shape=box, fillcolor="#FFCDD2"];
+  fin [label="Volver a mostrar la pantalla", shape=oval, fillcolor="#BBDEFB"];
+  inicio -> rep;
+  rep -> r1 [label="Sí"];
+  rep -> add [label="No"];
+  add -> esta;
+  esta -> r2 [label="Sí"];
+  esta -> rest [label="No"];
+  r1 -> fin; r2 -> fin; rest -> fin;
+}

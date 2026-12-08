@@ -1,0 +1,34 @@
+digraph G {
+  rankdir=TB; dpi=140; fontname="Helvetica";
+  node [fontname="Helvetica", fontsize=11, style=filled, fillcolor="#FFFFFF"];
+  edge [fontname="Helvetica", fontsize=10];
+  inicio [label="Inicio", shape=oval, fillcolor="#C8E6C9"];
+  menu [label="Menú principal\n1. Iniciar / Reiniciar juego\n2. Salir del juego", shape=parallelogram];
+  op [label="¿Opción elegida?", shape=diamond, fillcolor="#FFF9C4"];
+  elegir [label="Elegir palabra secreta\nIntentos = 5, letras usadas = vacío", shape=box];
+  mostrar [label="Mostrar pantalla:\nmuñeco, palabra, intentos\ny letras usadas", shape=parallelogram];
+  gano [label="¿Se completó\nla palabra?", shape=diamond, fillcolor="#FFF9C4"];
+  perdio [label="¿Intentos = 0?", shape=diamond, fillcolor="#FFF9C4"];
+  win [label="Mostrar: ¡GANASTE!", shape=parallelogram, fillcolor="#C8E6C9"];
+  lose [label="Mostrar: PERDISTE\ny revelar la palabra", shape=parallelogram, fillcolor="#FFCDD2"];
+  pedir [label="Pedir una letra", shape=parallelogram];
+  valida [label="¿Es una sola\nletra válida?", shape=diamond, fillcolor="#FFF9C4"];
+  verificar [label="Verificar letra\n(ver diagrama 2)", shape=box, fillcolor="#BBDEFB"];
+  fin [label="Fin", shape=oval, fillcolor="#FFCDD2"];
+
+  inicio -> menu -> op;
+  op -> elegir [label="1"];
+  op -> fin [label="2"];
+  op -> menu [label="otra"];
+  elegir -> mostrar -> gano;
+  gano -> win [label="Sí"];
+  gano -> perdio [label="No"];
+  perdio -> lose [label="Sí"];
+  perdio -> pedir [label="No"];
+  pedir -> valida;
+  valida -> pedir [label="No"];
+  valida -> verificar [label="Sí"];
+  verificar -> mostrar;
+  win -> menu;
+  lose -> menu;
+}
